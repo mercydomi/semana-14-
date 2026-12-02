@@ -1,5 +1,7 @@
 # Product Service
 
+Repositorio: https://github.com/mercydomi/semana-14-
+
 API de productos con Django REST Framework, PostgreSQL y Gunicorn. Los archivos Compose y de salud fueron implementados con asistencia automatizada; no se afirma autoría manual.
 
 ## Arquitectura prevista

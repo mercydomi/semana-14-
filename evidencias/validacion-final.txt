@@ -1,0 +1,84 @@
+Ejecución local del 2 de diciembre de 2026.
+Comandos: docker compose config --quiet; docker compose ps -a; docker compose exec -T web python manage.py test api -v 2; consulta de backend y cantidad; docker stats --no-stream; docker compose logs --tail=8 db migrate web; GET /health/ en ambos puertos.
+
+NAME                 IMAGE                 COMMAND                  SERVICE   CREATED         STATUS                     PORTS
+semana14-db-1        postgres:15           "docker-entrypoint.s…"   db        5 minutes ago   Up 3 minutes (healthy)     5432/tcp
+semana14-migrate-1   product-service:1.0   "python manage.py mi…"   migrate   3 minutes ago   Exited (0) 3 minutes ago   
+semana14-web-1       product-service:1.0   "gunicorn --bind 0.0…"   web       3 minutes ago   Up 2 minutes (healthy)     127.0.0.1:8001->8000/tcp
+semana14-web-2       product-service:1.0   "gunicorn --bind 0.0…"   web       3 minutes ago   Up 2 minutes (healthy)     127.0.0.1:8000->8000/tcp
+Found 4 test(s).
+Creating test database for alias 'default' ('test_product_service')...
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, api, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying api.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_database_error_returns_503 (api.tests.HealthTests.test_database_error_returns_503) ... ok
+test_health_reflects_database_backend (api.tests.HealthTests.test_health_reflects_database_backend) ... ok
+test_create_update_and_delete_product (api.tests.ProductAPITests.test_create_update_and_delete_product) ... ok
+test_list_products (api.tests.ProductAPITests.test_list_products) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.049s
+
+OK
+Destroying test database for alias 'default' ('test_product_service')...
+7 objects imported automatically (use -v 2 for details).
+
+Backend: postgresql Productos: 5
+NAME             CPU %     MEM USAGE / LIMIT
+semana14-web-2   0.01%     60.88MiB / 7.663GiB
+semana14-web-1   0.01%     60.9MiB / 7.663GiB
+semana14-db-1    0.02%     34.22MiB / 7.663GiB
+db-1       | 2026-12-02 18:50:42.850 UTC [1] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1       | 2026-12-02 18:50:42.850 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1       | 2026-12-02 18:50:42.850 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+web-1      | [2026-12-02 18:50:54 +0000] [1] [INFO] Handling signal: term
+db-1       | 2026-12-02 18:50:42.855 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+migrate-1  | Operations to perform:
+web-2      | [2026-12-02 18:50:54 +0000] [1] [INFO] Handling signal: term
+web-2      | [2026-12-02 18:50:54 +0000] [7] [INFO] Worker exiting (pid: 7)
+web-2      | [2026-12-02 18:50:55 +0000] [1] [INFO] Shutting down: Master
+web-2      | [2026-12-02 18:50:56 +0000] [1] [INFO] Starting gunicorn 27.0.1
+db-1       | 2026-12-02 18:50:42.862 UTC [29] LOG:  database system was shut down at 2026-12-02 18:50:37 UTC
+db-1       | 2026-12-02 18:50:42.869 UTC [1] LOG:  database system is ready to accept connections
+web-2      | [2026-12-02 18:50:56 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+migrate-1  |   Apply all migrations: admin, api, auth, contenttypes, sessions
+db-1       | 2026-12-02 18:53:55.795 UTC [27] LOG:  checkpoint starting: immediate force wait
+migrate-1  | Running migrations:
+migrate-1  |   No migrations to apply.
+web-2      | [2026-12-02 18:50:56 +0000] [1] [INFO] Using worker: sync
+web-2      | [2026-12-02 18:50:56 +0000] [7] [INFO] Booting worker with pid: 7
+db-1       | 2026-12-02 18:53:55.831 UTC [27] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.007 s, sync=0.016 s, total=0.037 s; sync files=6, longest=0.014 s, average=0.003 s; distance=4617 kB, estimate=4617 kB
+web-2      | [2026-12-02 18:50:57 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+web-1      | [2026-12-02 18:50:54 +0000] [7] [INFO] Worker exiting (pid: 7)
+web-1      | [2026-12-02 18:50:55 +0000] [1] [INFO] Shutting down: Master
+web-1      | [2026-12-02 18:50:57 +0000] [1] [INFO] Starting gunicorn 27.0.1
+web-1      | [2026-12-02 18:50:57 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+web-1      | [2026-12-02 18:50:57 +0000] [1] [INFO] Using worker: sync
+web-1      | [2026-12-02 18:50:57 +0000] [13] [INFO] Booting worker with pid: 13
+web-1      | [2026-12-02 18:50:57 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+Health port=8000 HTTP 200 {"status": "healthy"}
+Health port=8001 HTTP 200 {"status": "healthy"}
